@@ -1,0 +1,10 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local tooling (site itself has zero dependencies)
+node_modules/
+.npm-cache/
+.cache/
