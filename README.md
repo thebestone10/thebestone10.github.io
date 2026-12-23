@@ -1,175 +1,227 @@
-# 林一舟 · 极客终端风个人简历主页
+# 极客终端风个人简历网站 · 带可视化内容后台
 
-一个可以直接部署到 GitHub Pages 的**求职简历个人网站**：深色终端美学、可交互的命令行、三组带界面插画的项目卡片、git log 式履历，以及干净的 A4 打印 / PDF 版式。
+一个已上线、可直接使用的个人求职主页：
 
-- **纯静态**：HTML + CSS + JavaScript，无框架、无构建步骤、无外部 CDN 请求。
-- **响应式**：适配手机、平板、笔记本与桌面大屏。
-- **可访问**：语义化标签、键盘可操作、弹窗焦点管理、`prefers-reduced-motion` 支持；关闭 JavaScript 时正文仍然可读。
-- **可上线**：所有资源使用相对路径，放在仓库根目录即可在 GitHub Pages 的项目站点或用户站点下运行。
+- 🌐 **网站地址**：<https://thebestone10.github.io/>
+- 🛠️ **管理后台**：<https://thebestone10.github.io/admin.html>
+- 📦 **GitHub 仓库**：<https://github.com/thebestone10/thebestone10.github.io>
 
-![桌面端首页预览](assets/img/preview.jpg)
+网站采用深色终端美学：可交互命令行、开机打字动画、三张定制项目卡片、git log 风格履历、终端风联系区，以及干净的 A4 打印 / PDF 版式。
 
-> ⚠️ **重要：当前是示例简历。** 站点中的姓名「林一舟 / Lin Yizhou」、所有公司、学校、项目、经历、百分比与联系方式全部是虚构的演示内容，仅用于展示版式与交互。公开上线前，请替换成你的真实信息，并删除不实的示例数据声明。
+更重要的是：**所有内容已抽离为结构化数据，并内置了一个无需写代码的可视化管理后台**。你可以在浏览器里增、删、改、排序，然后点一下按钮直接发布到 GitHub Pages。
+
+![首页桌面端预览](assets/img/preview.jpg)
+
+> ⚠️ **当前线上是示例简历。** 姓名「林一舟 / Lin Yizhou」、公司、学校、项目、业绩数字、邮箱 `hello@example.com`、微信 `lin-yizhou-dev`、GitHub `github.com/yourname` 等全部是演示内容，页脚也有示例提示。请通过后台替换成真实信息后再对外投递。
 
 ---
 
-## 一、马上看看效果
+## 一、日常怎么改内容（最常用）
 
-### 方式 A：直接打开
+1. 打开管理后台：<https://thebestone10.github.io/admin.html>（建议收藏书签）。
+2. 第一次使用需要连接 GitHub：按页面下方「第一次使用？花 2 分钟创建一个专属令牌」的 4 步，创建一个只对本站仓库有 **Contents: Read and write** 权限的 Fine-grained token，粘贴到「访问令牌」输入框，点击 **连接并加载内容**。
+3. 在左侧选择要改的板块，像填表一样操作：
+   - **直接输入**：修改标题、文案、数字、链接等。
+   - **添加**：每个列表底部的 `+ 添加…` 按钮。
+   - **删除**：每一项右上角的红色「删除」按钮（会二次确认）。
+   - **调整顺序**：每一项的 `↑` / `↓` 按钮；顺序就是网站上的展示顺序。
+4. 修改后右上角会变为「有未保存的更改」。确认无误后点击 **保存并发布**。
+5. 后台会生成一次 GitHub 提交；GitHub Pages 随后自动构建，通常 **1–3 分钟**后刷新网站即可看到更新。后台顶部「查看网站 ↗」可以打开线上首页对照。
 
-双击 `index.html` 即可浏览（终端交互、弹窗、打印等均可用；复制到剪贴板在 `file://` 下会自动降级）。
+> 令牌只保存在你自己的浏览器（localStorage / sessionStorage），不会进入仓库、不会显示在网页源码里，也不会发给 GitHub 以外的任何地址。点击「断开」即可清除本机保存的令牌。令牌到期后按同样步骤重新生成一个即可。
 
-### 方式 B：本地服务器（更接近线上环境）
+后台首次连接界面：
 
-在本目录（`personal-site`）打开终端：
+![内容管理后台](assets/img/admin-preview.jpg)
+
+### 后台各板块能改什么
+
+| 左侧板块 | 可增删改的内容 |
+| --- | --- |
+| 01 基本信息与首屏 | 浏览器标题、SEO 描述、作者、正式网址、页脚文案、示例提示；姓名、英文名、问候语、求职方向、状态徽标、Logo/终端名、首屏标语、两句简介、首屏数字亮点（可增删/排序） |
+| 02 首页终端文案 | 启动命令、状态贴纸、输入框占位符、开机逐行欢迎语（可选样式、增删、排序）、whoami 等命令使用的求职状态 / 经验 / 地点简述 |
+| 03 关于我 | 开场白、定位语、个人简介段落（任意段）、工作原则（标题+说明，可增删/排序）、右侧 `profile.json` 档案卡字段（支持文本/列表切换、增删、排序） |
+| 04 技能与工具 | 技能分类卡片（分类 key、角标、标题、说明，可增删/排序）；每个分类下的技能名称与熟练度 0–100；底部常用工具标签 |
+| 05 项目作品与案例 | 项目名称、唯一 ID、副标题、角标、年份、角色、描述；卡片尺寸/插画风格；卡片亮点数字；技术栈标签；**可选的案例研究弹窗**（概述、事实信息、挑战、贡献条目、成果数据、弹窗技术栈），全部可增删改排序 |
+| 06 工作与教育经历 | 底部总结文案；每段经历的职位/学位、公司/学校、哈希、分支标签、时间段、commit 前缀、是否为当前最新、职责成果要点（任意条） |
+| 07 联系方式与渠道 | 联系区状态、大标题、介绍；邮箱、邮件主题；终端下一步提示文字；匹配度演示行（可删）；额外联系方式渠道（GitHub、微信、博客等任意增删，支持链接跳转或一键复制） |
+
+### 内容修改后会自动同步到哪里
+
+- 首页所有板块、导航/页脚署名、浏览器标题、SEO 描述都会读取新的内容数据。
+- 项目按顺序自动重新编号；终端 `projects`、`open <id>` 自动跟随项目列表和 ID。
+- 终端 `whoami`、`skills`、`experience`、`contact`、`hire-me` 等命令动态读取后台数据（启动欢迎语和归档字段属于独立文案，改了姓名/职位后记得同步改一下这些地方的示例文字）。
+- 联系方式：改了邮箱后，主按钮、复制按钮、渠道列表、终端命令会一起更新；微信/博客等渠道由渠道列表控制。
+- 页脚：把「基本信息 → 页脚示例提示」清空，示例提示整行会消失；「页脚说明文字」可改成你自己的版权/技术栈说明。
+
+### 新项目怎么选卡片样式和插画
+
+后台新增项目默认是 **小卡片 + 通用终端风插画**，插画会自动显示你填写的项目名、副标题和技术标签，适合任何新项目，直接改文字即可。
+
+也可以选择：
+
+| 插画风格 | 适合项目 | 说明 |
+| --- | --- | --- |
+| 通用终端风（推荐新项目） | 任意 | 动态显示项目名 / 副标题 / 标签；所有尺寸都适配 |
+| 数据面板插画 | 数据可视化、监控、Dashboard | 内部 KPI 数字、曲线为装饰性示例画面；品牌标题跟随项目名 |
+| 代码编辑器插画 | 编辑器、开发者工具、文档产品 | 双栏编辑预览为装饰示例；标题和代码里的类名跟随项目名 |
+| 行程地图插画 | 旅行、地图、协作类 | 东京行程/地图为装饰性示例画面；品牌标题跟随项目名；窄屏只显示日程列表 |
+
+卡片尺寸：**大卡片**（7/12 列，适合第一张重点项目）+ **小卡片**（5/12 列）并排；**横向宽卡片**占满整行、左图右文。推荐组合已经用在示例三个项目上。
+
+案例弹窗是可选的：只填卡片信息时不会出现「查看案例研究」；填了案例概述/事实/贡献/成果中的任意内容后按钮会自动出现，终端 `open 项目ID` 也能打开它。
+
+> 提示：定制插画只是装饰，不参与文本检索，也不能在后台编辑插画内部的示例文字/数字；真实信息以卡片正文和弹窗为准。纯装饰层已对屏幕阅读器隐藏。
+
+### 草稿、备份与恢复
+
+- 编辑过程中数据保存在当前页面内存里；**未点「保存并发布」不会影响线上**。
+- 有未保存修改时，刷新/关闭页面会弹出浏览器确认提示。
+- **导出备份**：把当前后台数据下载为 `resume-content-YYYYMMDD.json`。
+- **导入备份**：选择之前导出的 JSON，校验通过后覆盖为草稿；离线模式下也可用，连接仓库后仍需点「保存并发布」才会生效。
+- **离线编辑（不上传）**：不填令牌也可以体验全部编辑功能，适合先离线排版或保存备份；它不会写入 GitHub，刷新后草稿丢失。
+- **保存失败**：草稿会保留在当前页面，顶部会显示错误原因。常见原因是令牌过期/权限不足、网络问题或文件在 GitHub 上已被别处更新（409 → 先重新加载）。
+
+---
+
+## 二、GitHub 令牌怎么创建（后台页面里也有图文步骤）
+
+1. 登录 GitHub，打开 <https://github.com/settings/personal-access-tokens/new>。
+2. **Token name** 填 `resume-editor` 之类；**Expiration** 按需选择。
+3. **Repository access** → `Only select repositories` → 选择 `thebestone10.github.io`。
+4. **Repository permissions** → 找到 **Contents** → 设为 **Read and write**；其他权限保持 No access（若页面提示 Metadata 必须只读，保持默认即可）。
+5. 点击 **Generate token**，复制 `github_pat_...` 令牌。
+6. 回到后台粘贴、连接。访问令牌相当于密码，请勿发给别人或提交到仓库。公用电脑不要勾选「记住令牌」。
+
+后台只是纯静态页面 + GitHub API：
+- 任何访问者都能看到公开网站和公开仓库里的简历数据（这本来就是公开简历）；
+- 但没有你的令牌就无法通过后台写入任何内容；令牌不会出现在仓库或页面源码里。
+
+---
+
+## 三、如果不想用后台：直接改文件也可以
+
+内容数据只有一个文件：`assets/data/content.js`。它长这样：
+
+```js
+window.SITE_CONTENT = {
+  "meta": { "title": "…", "demoNotice": "…" },
+  "profile": { "name": "…", "stats": [ … ], "terminalWelcome": [ … ] },
+  "about": { "paragraphs": [ … ], "principles": [ … ], "facts": [ … ] },
+  "skills": { "categories": [ … ], "tools": [ … ] },
+  "projects": [ { "id": "…", "layout": "…", "visual": "…", "case": { … } } ],
+  "experience": { "commits": [ … ], "summary": "…" },
+  "contact": { "email": "…", "channels": [ … ], "matchRows": [ … ] }
+};
+```
+
+- 可以直接用 VS Code 等编辑器修改，但请保留 `window.SITE_CONTENT = { … };` 这层包装和合法 JSON 语法。
+- 后台「导出备份」得到的是纯 JSON，不含外层包装，适合备份和导入，不要直接覆盖 `content.js`。
+- `index.html` 里的静态内容只是首屏/无 JavaScript 时的降级快照，正常访问时会被 `render.js` 用最新数据覆盖；改内容优先改数据文件或使用后台，不要只改静态 HTML。
+- 修改后提交推送即可触发 GitHub Pages 自动部署。
+
+### 文件结构
+
+```text
+personal-site/
+├── index.html                  # 公开简历页面（首屏静态快照 + 挂载点）
+├── admin.html                  # 可视化内容管理后台（不公开链接，需令牌写入）
+├── README.md
+├── .nojekyll                   # 跳过 Jekyll 处理
+├── .gitignore
+└── assets/
+    ├── favicon.svg
+    ├── css/
+    │   ├── style.css           # 公开站点样式（含响应式、减少动效、打印两页 A4）
+    │   └── admin.css           # 后台样式
+    ├── js/
+    │   ├── render.js           # 把 content.js 数据渲染到首页各板块、终端、弹窗
+    │   ├── main.js             # 公开站点交互：终端、弹窗、复制、导航、动效
+    │   └── admin.js            # 后台：表单渲染、增删改排序、GitHub API 读写、导入导出
+    ├── data/
+    │   └── content.js          # ★ 唯一内容数据源（window.SITE_CONTENT）
+    ├── fonts/
+    │   ├── jetbrains-mono-latin-400/700-normal.woff2
+    │   ├── space-grotesk-latin-400/500/700-normal.woff2
+    │   └── *-LICENSE.txt       # SIL Open Font License
+    └── img/
+        ├── preview.jpg         # 首页预览/分享封面
+        └── admin-preview.jpg   # 后台预览（README 用）
+```
+
+**技术栈**：纯 HTML + CSS + JavaScript（ES2017+），无框架、无构建步骤、运行时无第三方 CDN、无统计脚本。字体自托管（仅拉丁子集，中文用系统字体）。数据读写直接走 GitHub REST API `contents` 接口。
+
+---
+
+## 四、本地预览与开发
+
+在 `personal-site` 目录运行任意静态服务器，例如：
 
 ```powershell
 python -m http.server 4173
 ```
 
-然后访问 <http://127.0.0.1:4173/>。也可以把整个文件夹拖到任何静态服务器上。
+然后访问：
+
+- 首页：<http://127.0.0.1:4173/>
+- 后台：<http://127.0.0.1:4173/admin.html>（本地后台同样可连接真实仓库，或先点「离线编辑」体验）
+
+也可以直接双击 `index.html`，但浏览器对 `file://` 下的部分能力有限；建议用本地服务器。后台的在线保存需要浏览器能访问 `api.github.com`。
+
+### 已实现并验证
+
+- 公开页：终端开机动画、命令交互（`help` / `whoami` / `skills` / `projects` / `open <id>` / `experience` / `contact` / `hire-me` / `clear` 等）、历史命令与 Tab 补全、项目弹窗与焦点管理、复制邮箱/微信、移动端菜单、滚动进度和当前板块高亮。
+- 数据驱动：姓名/标语/统计/技能/项目/经历/联系方式等修改后，公开页全部同步更新；新增项目自动获得可用卡片、插画、弹窗和终端命令入口。
+- 后台：七个板块表单、任意增删与排序、事实字段文本/列表切换、导入导出、离线草稿、真实 GitHub Contents API 读取与保存（测试在独立分支完成，不污染正式内容）。
+- 响应式：公网页面在 320–1920px 宽度无横向溢出、按钮不被裁剪；后台在桌面与手机宽度可操作。
+- 打印 / PDF：Chrome 中 A4 两页；隐藏终端等装饰，项目卡片不会从中间截断，适合招聘方保存。
+- 降级：系统「减少动态效果」时关闭动画；禁用 JavaScript 时静态正文仍可阅读。
+- 安全：用户输入在公开页和后台都按纯文本转义；项目 ID 校验为小写字母/数字/连字符；令牌只存当前浏览器，不写入任何仓库文件。
 
 ---
 
-## 二、怎么改成你自己的内容
+## 五、GitHub Pages 部署信息（已完成，供以后参考）
 
-所有内容都直接写在文件里，用任意文本编辑器（推荐 VS Code）改完保存，刷新浏览器即可。
+- 仓库：`thebestone10/thebestone10.github.io`（公开仓库）
+- Pages 来源：`main` 分支 `/ (root)`，用户站点地址 <https://thebestone10.github.io/>
+- 每次向 `main` 推送或在后台保存内容，Pages 会自动重新构建。
+- 首次部署或修改后偶有延迟，通常 1–3 分钟；若页面没变化可 `Ctrl + F5` 强刷或在仓库 Actions 查看 `pages build and deployment`。
 
-| 想改什么 | 在哪里改 |
-| --- | --- |
-| 浏览器标题、SEO 描述、社交分享文案 | `index.html` 顶部 `<title>`、`<meta name="description">`、`og:*` |
-| 顶部 Logo `~/lin-yizhou_` | `index.html` 搜索 `lin-yizhou`（导航栏 Logo 与页脚各一处） |
-| 首屏状态、自我介绍、按钮、三个数字 | `index.html` 的 `<!-- HERO -->` 区域 |
-| 终端开机欢迎语 | `index.html` 的 `#terminalOutput`（保留 6 行的节奏可沿用打字动画） |
-| 关于我、工作原则、JSON 档案卡 | `index.html` 的 `<!-- ABOUT -->` 区域 |
-| 技能分类、技能项与百分比 | `index.html` 的 `<!-- SKILLS -->` 区域；改 `style="--level: 92%"` 即可调整进度条 |
-| 项目卡片（标题、简介、成果、标签、技术栈） | `index.html` 的 `<!-- PROJECTS -->` 区域三个 `<article class="project-card">` |
-| 项目的界面预览插画（纯 CSS / SVG） | 每个卡片里的 `.project-visual`（纯装饰，`aria-hidden`） |
-| 项目案例弹窗（背景、贡献、成果数据） | `index.html` 底部的三个 `<dialog class="case-dialog">` |
-| 工作 / 实习 / 教育经历 | `index.html` 的 `<!-- EXPERIENCE -->` 区域 `<ol class="git-log">` |
-| 联系区文案、邮箱、微信、GitHub | `index.html` 的 `<!-- CONTACT -->` 区域；同步修改 `href="mailto:..."`、`href="https://github.com/..."` 和 `data-copy="..."` |
-| 终端里的命令回答（whoami / skills / contact …） | `assets/js/main.js` 中的 `COMMANDS`、`openProjectFromTerminal` 里的文字 |
-| 终端输入提示符里的主机名 `lin-yizhou` | `index.html` 中多处 `tp-host`、`win-title`，以及 `main.js` 的 `CMD_PROMPT` |
-| 配色、字体、圆角、容器宽度 | `assets/css/style.css` 顶部 `:root` 的 CSS 变量 |
-| 示例声明（上线前删除） | `index.html` 页脚 `<p class="footer-demo">` |
-
-### 上线前逐项检查
-
-- [ ] 把 **林一舟 / Lin Yizhou / lin-yizhou** 全部换成你的姓名、英文名、拼音或昵称（`index.html`、`assets/js/main.js`、`<title>`、`<meta name="author">`、`og:title`）。
-- [ ] 替换邮箱 `hello@example.com`、微信 `lin-yizhou-dev`、GitHub `github.com/yourname`（终端输出、联系区链接、`data-copy`、标题栏路径里的 `~/lin-yizhou` 等）。
-- [ ] 把示例公司、职位、学校、项目名、时间、业绩数字、技能百分比换成真实内容；**没有做过的项目和数字不要保留**。
-- [ ] 修改 `assets/js/main.js` 中与示例经历对应的命令输出（`whoami`、`skills`、`projects`、`experience`、`contact`、`hire`），避免终端回答与页面正文不一致。
-- [ ] 删除页脚 `footer-demo` 那段「示例简历」提示，并把 `© 2026 林一舟` 改成你的署名。
-- [ ] 检查 `assets/favicon.svg` 是否想保留绿色终端图标（可直接替换成自己的图标）。
-- [ ] 想公开显示手机号、微信号、常住地之前，先考虑隐私：公开网页会被搜索引擎和任何人看到。
-
-> 不想自己逐处改？把真实姓名、求职方向、简介、技能、项目、经历、联系方式按你的方式发给我，我可以直接帮你整体替换并重新自检。
-
----
-
-## 三、部署到 GitHub Pages（人人可访问）
-
-GitHub Pages 对公开仓库免费，部署后网址形如：
-
-- 仓库名 `<你的用户名>.github.io` → `https://<你的用户名>.github.io/`
-- 其他仓库名（如 `resume`）→ `https://<你的用户名>.github.io/resume/`
-
-本项目全部使用相对路径，**两种仓库名都能用**。推荐个人主页使用 `<你的用户名>.github.io`，网址更短。
-
-### 方式一：网页上传（不敲命令，最省事）
-
-1. 登录 [GitHub](https://github.com/)，右上角 **+ → New repository**，Visibility 选择 **Public**，填写仓库名，**不要勾选** Add a README / .gitignore / license（保持空仓库），点击 **Create repository**。
-2. 在新建的仓库页面点击 **uploading an existing file**（或 **Add file → Upload files**）。
-3. 把本项目 `personal-site` 文件夹**里面的内容**（`index.html`、`assets/`、`README.md` 等）拖进上传区域，而不是把 `personal-site` 文件夹本身拖进去。确认 `index.html` 位于仓库根目录。
-4. 填写提交说明，点击 **Commit changes**。
-5. 进入仓库 **Settings → Pages**：**Build and deployment → Source** 选 **Deploy from a branch**，**Branch** 选 **main**，目录选 **/ (root)**，点击 **Save**。
-   - 如果仓库名是 `<你的用户名>.github.io`，有时推送后会自动发布，仍建议到 Pages 页面确认来源为 `main / (root)`。
-6. 等待 1–5 分钟（首次部署可能稍久），刷新 **Settings → Pages** 顶部出现的网址。默认 HTTPS 证书会自动签发。
-
-> 网页上传会忽略以点开头的文件（如 `.nojekyll`），不影响本站正常显示。用 Git 推送则会一并提交。
-
-### 方式二：用 Git 推送（本目录已经是 Git 仓库）
-
-我已在 `personal-site` 中初始化好 `main` 分支并完成首次提交。你只需要在 GitHub 新建一个**空仓库**（不要勾选初始化 README），然后把地址告诉我，或者在本目录执行：
+手动推送命令（通常后台已经帮你做了，不需要运行）：
 
 ```powershell
 cd personal-site
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
+git add -A
+git commit -m "content: update resume"
+git push
 ```
 
-- 首次推送若弹出登录窗口，按提示用浏览器登录 GitHub 授权即可（Git Credential Manager）；也可以在 GitHub Desktop 里添加本地仓库后点击 Publish。
-- 推送完成后，到仓库 **Settings → Pages** 选择 **Deploy from a branch → main → / (root)**。
-- 如果创建仓库时误勾选了 README，需要先合并远端历史：`git pull --rebase origin main --allow-unrelated-histories`，解决冲突后再 `git push -u origin main`。
-- 以后每次更新内容，只需 `git add -A`、`git commit -m "update resume"`、`git push`，Pages 会自动重新部署。
-
-### 上线后建议补充
-
-1. 打开 `index.html`，把顶部注释里的 `canonical` 与 `og:url` 替换为正式网址并取消注释；如果想在微信 / 社交平台分享时显示封面，可以再添加：
-
-   ```html
-   <meta property="og:image" content="https://<你的用户名>.github.io/assets/img/preview.jpg">
-   ```
-
-   （`assets/img/preview.jpg` 目前是示例首页截图，建议换成你自己的首页截图或压缩成 1200×630 的封面。）
-2. 用手机流量实际打开一次，确认终端按钮、弹窗、复制、存为 PDF 都正常。
-3. 搜索引擎收录需要时间，可主动提交你的网址；GitHub Pages 不提供国内 CDN，如主要面向中国大陆访客，后续可以考虑绑定自定义域名或迁移到国内云静态托管 / EdgeOne 等。
+以后如果更换 GitHub 用户名/仓库或绑定自定义域名，请同步修改后台登录处的仓库名和 `assets/data/content.js` 中 `meta.siteUrl`。自定义域名还需要在 GitHub Pages 设置中配置并调整 DNS。
 
 ---
-
-## 四、已经实现的功能清单
-
-- **首屏**：状态标签、超大姓名渐变、打字光标、终端开机动画、悬停小贴纸。
-- **可交互终端**：点击快捷指令或自己输入命令。支持：
-  - `help`、`whoami`、`skills`、`projects`、`experience`、`contact`、`ls`、`date`、`clear`
-  - `open pulseboard` / `open inkflow` / `open triploom` 直接从终端打开对应案例弹窗
-  - `↑ / ↓` 翻阅历史命令、`Tab` 补全命令、`Ctrl + L` 清屏
-  - 彩蛋：`sudo`、`rm -rf /`、`cd`、`hello`、`hire-me`、`exit`、`echo`、`cat about.md`
-  - 未知命令会像真实 shell 一样提示 `command not found`，输入内容以纯文本输出（不会执行 HTML）。
-- **项目案例弹窗**：原生 `<dialog>`，支持点击遮罩、Esc、关闭按钮与底部按钮关闭；关闭后焦点回到触发按钮；内容超出时内部滚动。
-- **技能进度条**：滚动进入视口时从 0 动画增长，数字与长度由 `--level` 控制。
-- **联系区**：一键复制邮箱 / 微信号并弹出终端风 Toast；`mailto:` 一键唤起邮件客户端；终端风候选人匹配度演示。
-- **导航**：吸顶毛玻璃、滚动进度条、当前版块高亮；移动端汉堡菜单支持点击外部与 Esc 关闭。
-- **存为 PDF / 打印**：点击右上角「存为 PDF」调用浏览器打印。打印样式会自动隐藏终端、插画、按钮与深色背景，切换为干净的浅色 A4 简历。已在 Chrome 中验证：A4 共 **2 页**，项目卡片不会从中间被切断。
-- **动效降级**：系统开启「减少动态效果」时，关闭打字动画、进度条动画、路线流动与滚动入场，内容直接可见。
-- **无 JS 降级**：所有正文、技能条、项目描述与联系方式在禁用 JavaScript 时依然可见。
-
----
-
-## 五、目录结构
-
-```text
-personal-site/
-├── index.html                 # 页面语义结构、全部文案与三个案例弹窗
-├── README.md                  # 本说明
-├── .nojekyll                  # 告诉 GitHub Pages 不要用 Jekyll 处理
-├── .gitignore
-└── assets/
-    ├── favicon.svg            # 终端提示符 favicon（内联手绘 SVG）
-    ├── css/
-    │   └── style.css          # 全部样式：设计变量、动效、响应式、打印
-    ├── js/
-    │   └── main.js            # 原生 JS：终端、弹窗、复制、导航、滚动动效
-    ├── fonts/
-    │   ├── jetbrains-mono-latin-400/700-normal.woff2   # 终端等宽字体
-    │   ├── space-grotesk-latin-400/500/700-normal.woff2 # 西文与数字展示字体
-    │   └── *-LICENSE.txt      # 字体各自的 SIL Open Font License
-    └── img/
-        └── preview.jpg        # README / 社交分享用预览图（不参与页面渲染）
-```
-
-**字体说明**：JetBrains Mono 与 Space Grotesk 均以 SIL OFL 授权自托管（仅拉丁字符子集，体积小），中文自动使用系统字体（PingFang SC / 微软雅黑 / Noto Sans SC 等），不请求任何第三方字体或统计服务。如果你要换字体，修改 `assets/css/style.css` 顶部的 `@font-face` 与 `--font-*` 变量即可。
 
 ## 六、常见问题
 
-**Q：为什么部署后打开是 404？**
-A：等 1–5 分钟；确认 Settings → Pages 已保存，分支是 `main`、目录是 `/ (root)`；确认 `index.html` 在仓库根目录而不是在子文件夹。刚推送后 Pages 首次构建需要时间。
+**Q：我在后台改了内容，保存成功，但网站暂时还是旧的？**
+A：GitHub Pages 需要重新构建，等 1–3 分钟并强刷；可点击保存成功提示里的「查看本次提交」确认提交已在 `main` 上。后台修改的是数据文件 `assets/data/content.js`，公开站加载它后渲染。
 
-**Q：改完内容页面没变化？**
-A：浏览器强刷（`Ctrl + F5`）或等待 GitHub Pages 重新构建完成；也可以在仓库 **Actions** 里查看 `pages build and deployment` 状态。
+**Q：连接时提示 404 / 403？**
+A：确认仓库填写 `thebestone10/thebestone10.github.io`，分支 `main`，路径 `assets/data/content.js`；令牌必须是 Fine-grained token 且该仓库 Contents 为 Read and write，并选择了正确仓库。提示 401 则说明令牌错误或过期，重新生成即可。
 
-**Q：打印 PDF 时中文或颜色异常？**
-A：推荐用 Chrome 或 Edge，打印目标选「另存为 PDF」，纸张 A4，边距默认，勾选「背景图形」。深色背景与终端等装饰会在打印版中自动隐藏，属于预期行为。
+**Q：保存时提示 409？**
+A：GitHub 上的文件已被更新（例如另一个浏览器窗口保存过）。先点「重新加载」拿到最新内容，再重新修改保存。
 
-**Q：想加博客、下载 PDF 简历文件、访问统计或自定义域名？**
-A：可以在此结构上扩展，或使用自定义域名（仓库 Settings → Pages → Custom domain），或接入 Cloudflare 等统计。需要时告诉我即可。
+**Q：怎么删掉一个项目 / 一段经历 / 一个技能分类？**
+A：进入对应板块，点该项右上角的红色「删除」，确认后再点页面右上角「保存并发布」。删除后公开页的卡片、弹窗、终端列表都会同步；首页板块标题仍会保留，但对应列表为空时不显示条目。
+
+**Q：为什么我改了姓名，终端顶部开机欢迎语还是旧名字？**
+A：开机欢迎语属于独立的展示文案（后台「02 首页终端文案」可逐行改），不是自动生成；同样，示例项目/经历里的「林一舟、星云科技」等文字需要你按真实情况替换。`whoami` 等可输入命令读取的是结构化字段，会自动更新。请按 README 第一部分的检查清单全部替换，清空页脚示例提示，再开始投递。
+
+**Q：示例内容里的数字/项目我没有做过怎么办？**
+A：全部删掉或换成真实内容。示例数字（3+ 年、-46%、1.2k stars 等）均为演示数据，不要保留虚假经历。
+
+**Q：打印 PDF 乱码或没有颜色？**
+A：推荐 Chrome / Edge，打印目标「另存为 PDF」、A4、开启「背景图形」；装饰插画、终端等会按打印样式隐藏，属正常现象。
+
+**Q：以后想加博客文章列表、下载简历 PDF、访问统计或自定义域名？**
+A：可以在当前数据模型和后台结构上继续扩展；需要时告诉我即可。

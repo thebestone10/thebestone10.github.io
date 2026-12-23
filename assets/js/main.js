@@ -256,8 +256,18 @@
   const terminalInput = $('#terminalInput');
 
   if (terminalOutput && terminalForm && terminalInput) {
+    const SITE = window.SITE_CONTENT || {};
+    const SP = SITE.profile || {};
+    const SK = SITE.skills || {};
+    const SE = SITE.experience || {};
+    const SC = SITE.contact || {};
+    const escHtml = (value) =>
+      String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const txt = (value) => (value == null ? '' : String(value));
+    const siteHost = txt(SP.host) || txt(SP.brand) || 'lin-yizhou';
+    const projectList = Array.isArray(SITE.projects) ? SITE.projects : [];
     const CMD_PROMPT =
-      '<span class="tp-user">visitor</span><span class="tp-at">@</span><span class="tp-host">lin-yizhou</span><span class="tp-path">:~$</span>';
+      '<span class="tp-user">visitor</span><span class="tp-at">@</span><span class="tp-host">' + escHtml(siteHost) + '</span><span class="tp-path">:~$</span>';
     const history = [];
     let historyIndex = -1;
     let draft = '';
@@ -308,6 +318,8 @@
 
     const COMMANDS = {
       help() {
+        const ids = projectList.map((p) => txt(p.id)).filter(Boolean);
+        const idHint = ids.length ? '打开案例：' + escHtml(ids.join(' / ')) : '打开项目案例（暂无可用项目）';
         appendHtml(
           '<div class="term-help">' +
             '<p class="term-help-head"><span class="t-green">AVAILABLE COMMANDS</span> <span class="term-muted">— 输入后按 Enter</span></p>' +
@@ -315,7 +327,7 @@
             '<li><code>whoami</code><span>快速认识我</span></li>' +
             '<li><code>skills</code><span>核心技能一览</span></li>' +
             '<li><code>projects</code><span>我做过哪些项目</span></li>' +
-            '<li><code>open &lt;id&gt;</code><span>打开案例：pulseboard / inkflow / triploom</span></li>' +
+            '<li><code>open &lt;id&gt;</code><span>' + idHint + '</span></li>' +
             '<li><code>experience</code><span>工作与教育经历</span></li>' +
             '<li><code>contact</code><span>怎么联系我</span></li>' +
             '<li><code>clear</code><span>清空终端记录</span></li>' +
@@ -327,53 +339,63 @@
       },
 
       whoami() {
+        const tagline = [SP.taglinePrefix, SP.taglineHighlight, SP.taglineSuffix].map(txt).join('');
+        const meta = [SP.role, SP.experienceShort, SP.locationShort].map(txt).filter(Boolean).join(' · ');
         appendHtml(
-          '<p><span class="t-strong">林一舟</span> <span class="term-muted">/ Lin Yizhou</span></p>' +
-            '<p><span class="term-arrow">→</span> 前端开发工程师 · 3.5 年经验 · 上海 / 远程</p>' +
-            '<p><span class="term-arrow">→</span> 把复杂的问题，写成简洁的界面。</p>' +
-            '<p><span class="term-arrow">→</span> 状态：<span class="term-status">开放全职机会，1 个月内到岗</span></p>',
+          '<p><span class="t-strong">' + escHtml(SP.name) + '</span> <span class="term-muted">/ ' + escHtml(SP.alias) + '</span></p>' +
+            '<p><span class="term-arrow">→</span> ' + escHtml(meta) + '</p>' +
+            '<p><span class="term-arrow">→</span> ' + escHtml(tagline) + '</p>' +
+            '<p><span class="term-arrow">→</span> 状态：<span class="term-status">' + escHtml(SP.jobStatus) + '</span></p>',
           'term-block'
         );
       },
 
       skills() {
-        appendHtml(
-          '<p><span class="t-green">frontend/</span> <span class="term-muted">TypeScript · React / Next.js · Vue 3 · Tailwind CSS · ECharts / D3</span></p>' +
-            '<p><span class="t-green">backend/</span>&nbsp; <span class="term-muted">Node.js / NestJS · PostgreSQL · Redis · REST / GraphQL · Docker</span></p>' +
-            '<p><span class="t-green">craft/</span>&nbsp;&nbsp;&nbsp; <span class="term-muted">性能优化 · 前端工程化 · 组件库设计 · 自动化测试 · UI / UX</span></p>' +
-            '<p class="term-comment"># 完整的技能树在下方 skills 区域 ↓</p>',
-          'term-block'
-        );
+        const cats = Array.isArray(SK.categories) ? SK.categories : [];
+        const rows = cats
+          .map((cat) => {
+            const items = (Array.isArray(cat.items) ? cat.items : []).map((item) => txt(item.name)).filter(Boolean).join(' · ');
+            return '<p><span class="t-green">' + escHtml(cat.key || cat.kicker || 'skills') + '/</span> <span class="term-muted">' + escHtml(items) + '</span></p>';
+          })
+          .join('');
+        appendHtml(rows + '<p class="term-comment"># 完整的技能树在下方 skills 区域 ↓</p>', 'term-block');
       },
 
       projects() {
-        appendHtml(
-          '<p><span class="t-green">[01]</span> <span class="t-strong">PulseBoard</span> — 企业级实时数据监控平台 <span class="term-muted">· 2025</span></p>' +
-            '<p><span class="t-green">[02]</span> <span class="t-strong">InkFlow</span> — 开源 Markdown 协作编辑器 <span class="term-muted">· 2024 — now</span></p>' +
-            '<p><span class="t-green">[03]</span> <span class="t-strong">TripLoom</span> — 多人行程规划 PWA <span class="term-muted">· 2024</span></p>' +
-            '<p class="term-comment"># 输入 open pulseboard 查看完整案例研究</p>',
-          'term-block'
-        );
+        if (!projectList.length) {
+          appendHtml('<p class="term-muted">暂无项目。可以打开页面上的后台添加。</p>', 'term-block');
+          return;
+        }
+        const rows = projectList
+          .map((p, i) => {
+            return (
+              '<p><span class="t-green">[' + String(i + 1).padStart(2, '0') + ']</span> <span class="t-strong">' + escHtml(p.title) +
+              '</span> — ' + escHtml(p.subtitle) + ' <span class="term-muted">· ' + escHtml(p.year) + '</span></p>'
+            );
+          })
+          .join('');
+        const firstId = txt(projectList[0].id);
+        appendHtml(rows + '<p class="term-comment"># 输入 open ' + escHtml(firstId) + ' 查看完整案例研究</p>', 'term-block');
       },
 
       experience() {
-        appendHtml(
-          '<p><span class="t-amber">2023.07 — 至今</span>&nbsp;&nbsp; 星云科技 · 前端开发工程师</p>' +
-            '<p><span class="t-amber">2022.07 — 2022.12</span> 蓝鲸工作室 · 前端开发实习生</p>' +
-            '<p><span class="t-amber">2019.09 — 2023.06</span> 云栖理工大学 · 计算机科学与技术（本科）</p>' +
-            '<p class="term-comment"># 完整履历与成果数据在下方 experience 区域 ↓</p>',
-          'term-block'
-        );
+        const commits = Array.isArray(SE.commits) ? SE.commits : [];
+        const rows = commits
+          .map((c) => {
+            return '<p><span class="t-amber">' + escHtml(c.date) + '</span>&nbsp;&nbsp; ' + escHtml(c.title) + ' <span class="term-muted">' + escHtml(c.org) + '</span></p>';
+          })
+          .join('');
+        appendHtml(rows + '<p class="term-comment"># 完整履历与成果数据在下方 experience 区域 ↓</p>', 'term-block');
       },
 
       contact() {
-        appendHtml(
-          '<p><span class="t-green">email</span>&nbsp;&nbsp; hello@example.com</p>' +
-            '<p><span class="t-green">github</span>&nbsp; github.com/yourname</p>' +
-            '<p><span class="t-green">wechat</span>&nbsp; lin-yizhou-dev</p>' +
-            '<p><span class="term-arrow">→</span> 期待你的消息，通常 24 小时内回复。</p>',
-          'term-block'
-        );
+        const channels = Array.isArray(SC.channels) ? SC.channels : [];
+        let rows = '<p><span class="t-green">email</span>&nbsp;&nbsp; ' + escHtml(SC.email) + '</p>';
+        channels.forEach((ch) => {
+          rows += '<p><span class="t-green">' + escHtml(ch.key) + '</span>&nbsp;&nbsp; ' + escHtml(ch.value) + '</p>';
+        });
+        rows += '<p><span class="term-arrow">→</span> ' + escHtml(txt(SC.nextBefore) + txt(SC.nextLinkText) + txt(SC.nextAfter)) + '</p>';
+        appendHtml(rows, 'term-block');
       },
 
       ls() {
@@ -426,13 +448,14 @@
     };
 
     function openProjectFromTerminal(id) {
-      const map = { pulseboard: 'PulseBoard', inkflow: 'InkFlow', triploom: 'TripLoom' };
-      const name = map[id];
-      if (!name) {
+      const ids = projectList.map((p) => txt(p.id)).filter(Boolean);
+      const idTags = ids.length ? ids.map((pid) => '<span class="t-amber">' + escHtml(pid) + '</span>').join(' · ') : '<span class="term-muted">暂无项目</span>';
+      const found = projectList.find((p) => txt(p.id).toLowerCase() === id);
+      if (!found) {
         if (!id) {
           appendHtml(
             '<p class="term-err">open: 缺少项目名</p>' +
-              '<p><span class="term-arrow">→</span> 可用 id：<span class="t-amber">pulseboard</span> · <span class="t-amber">inkflow</span> · <span class="t-amber">triploom</span></p>',
+              '<p><span class="term-arrow">→</span> 可用 id：' + idTags + '</p>',
             'term-block'
           );
           return;
@@ -446,21 +469,30 @@
         quoted.textContent = '"' + id + '"';
         const rest = doc.createElement('span');
         rest.className = 'term-muted';
-        rest.textContent = ' — 可用：pulseboard / inkflow / triploom';
+        rest.textContent = ' — 可用：' + (ids.join(' / ') || '暂无项目');
         p.append(err, quoted, rest);
         terminalOutput.appendChild(p);
         return;
       }
+      const pid = txt(found.id);
+      if (!doc.getElementById('case-' + pid)) {
+        appendHtml(
+          '<p><span class="term-arrow">→</span> <span class="t-amber">' + escHtml(found.title) +
+            '</span> 暂未配置案例研究，请直接向下滚动查看项目卡片。</p>',
+          'term-block'
+        );
+        return;
+      }
       appendHtml(
         '<p><span class="term-arrow">→</span> 正在打开 <span class="t-amber">' +
-          name +
+          escHtml(found.title) +
           '</span> 的案例研究<span class="term-muted">…</span></p>',
         'term-block'
       );
       scrollOutputToBottom();
       window.setTimeout(
         () => {
-          openCase(id);
+          openCase(pid);
         },
         motionOK() ? 260 : 0
       );
@@ -494,7 +526,7 @@
       } else if (lower === 'cat about.md') {
         COMMANDS.whoami();
       } else if (lower === 'cat profile.json') {
-        appendText('{ "status": "open_to_work", "notice": "1 个月内到岗" }', 'term-block t-green');
+        appendText('{ "notice": "' + txt(SP.jobStatus) + '" }', 'term-block t-green');
       } else if (head === 'rm') {
         appendText('rm: 拒绝执行。这份简历还要留着找工作，而且我没有 root 权限。', 'term-err');
       } else if (head === 'cd') {
@@ -502,10 +534,12 @@
       } else if (head === 'hello' || head === 'hi' || head === '你好' || head === '嗨') {
         appendText('你好！输入 whoami 先认识一下，或者直接输入 contact 找我聊聊。', 'term-block');
       } else if (head === 'hire' || head === 'hire-me' || head === 'hire_me') {
+        const rows = Array.isArray(SC.matchRows) ? SC.matchRows : [];
+        const summary = rows.map((r) => txt(r.label) + ' ' + txt(r.value)).join(' · ') || '候选人信息已加载';
         appendHtml(
-          '<p><span class="term-arrow">→</span> <span class="t-amber">recruiter@lin-yizhou:~/hire-me$ ./hire_me.sh --role "前端开发工程师"</span></p>' +
-            '<p><span class="term-ok">[ok]</span> 匹配度 98% · 到岗时间 1 个月内 · 回复时效 &lt; 24h</p>' +
-            '<p><span class="term-arrow">→</span> 下一步：输入 contact，或者直接发邮件到 hello@example.com。</p>',
+          '<p><span class="term-arrow">→</span> <span class="t-amber">recruiter@' + escHtml(siteHost) + ':~/hire-me$ ./hire_me.sh --role "' + escHtml(SP.role) + '"</span></p>' +
+            '<p><span class="term-ok">[ok]</span> ' + escHtml(summary) + '</p>' +
+            '<p><span class="term-arrow">→</span> 下一步：输入 contact，或者直接发邮件到 ' + escHtml(SC.email) + '。</p>',
           'term-block'
         );
       } else if (head === 'echo') {

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容管理后台 · ~/admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070c0a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/data/content.js" defer></script>
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="logo admin-logo" href="index.html" target="_blank" rel="noopener" aria-label="打开网站首页">
+      <span class="logo-prompt">~/</span><span class="logo-name">admin</span><span class="logo-cursor" aria-hidden="true">_</span>
+    </a>
+    <div class="admin-status" id="repoStatus">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="statusText">等待连接 GitHub</span>
+    </div>
+    <div class="admin-header-actions" id="editActions" hidden>
+      <span class="admin-pill" id="dirtyPill" data-state="clean">已同步</span>
+      <label class="sr-only" for="commitMessage">GitHub 提交说明</label>
+      <input class="admin-commit" id="commitMessage" type="text" value="content: update site via visual editor" maxlength="100" spellcheck="false" title="GitHub 提交说明（Commit message）">
+      <button class="admin-btn" id="btnExport" type="button">导出备份</button>
+      <button class="admin-btn" id="btnImportTrigger" type="button">导入备份</button>
+      <button class="admin-btn" id="btnReload" type="button">重新加载</button>
+      <button class="admin-btn" id="btnLogout" type="button">断开</button>
+      <button class="admin-btn admin-btn--primary" id="btnSave" type="button" disabled>保存并发布</button>
+    </div>
+    <a class="admin-btn admin-btn--ghost admin-view-link" href="index.html" target="_blank" rel="noopener">查看网站 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="admin-main">
+    <!-- ============ LOGIN ============ -->
+    <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+      <div class="login-shell">
+        <div class="login-intro">
+          <p class="section-label"><span class="label-num">ADMIN</span><span class="label-line" aria-hidden="true"></span>VISUAL CONTENT MANAGER</p>
+          <h1 id="loginTitle">内容管理后台<span class="login-dot">.</span></h1>
+          <p class="login-lead">不用写代码，像填表一样管理你的个人简历——<strong>增、删、改、排序、保存发布</strong>都在这里完成。</p>
+          <ul class="login-points">
+            <li><span aria-hidden="true">▹</span><div><strong>图形化编辑</strong><p>基本信息、技能、项目、工作经历、联系方式，按板块逐项修改。</p></div></li>
+            <li><span aria-hidden="true">▹</span><div><strong>保存即发布</strong><p>点击「保存并发布」，后台会通过 GitHub API 自动提交到你的仓库，约 1–3 分钟后 GitHub Pages 自动更新。</p></div></li>
+            <li><span aria-hidden="true">▹</span><div><strong>令牌只留在你的浏览器</strong><p>GitHub 访问令牌只保存在当前浏览器，直接发送到 api.github.com，不会写入仓库或发给任何第三方。</p></div></li>
+          </ul>
+          <div class="login-demo-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            <p>当前线上为<strong>示例内容</strong>。连接后就可以把示例替换成你的真实信息，并关闭页脚示例提示。</p>
+          </div>
+        </div>
+
+        <form class="login-card" id="loginForm" autocomplete="off" novalidate>
+          <div class="win-bar">
+            <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="win-title">github@editor: ~/connect</p>
+            <span class="win-tag" aria-hidden="true">https</span>
+          </div>
+          <div class="login-card-body">
+            <h2><span class="h-prompt">$</span> connect --github</h2>
+            <p class="login-form-hint">使用 GitHub 细粒度访问令牌（Fine-grained token）连接你的仓库。</p>
+
+            <label class="af-field">
+              <span class="af-label">仓库 <small>Repository</small></span>
+              <input class="af-input af-mono" id="loginRepo" name="repo" type="text" value="thebestone10/thebestone10.github.io" placeholder="用户名/仓库名" spellcheck="false" autocapitalize="off">
+              <span class="af-hint">格式：<code>所有者/仓库名</code>，例如 thebestone10/thebestone10.github.io</span>
+            </label>
+
+            <div class="af-grid-2">
+              <label class="af-field">
+                <span class="af-label">分支 <small>Branch</small></span>
+                <input class="af-input af-mono" id="loginBranch" name="branch" type="text" value="main" spellcheck="false" autocapitalize="off">
+              </label>
+              <label class="af-field">
+                <span class="af-label">内容文件 <small>Path</small></span>
+                <input class="af-input af-mono" id="loginPath" name="path" type="text" value="assets/data/content.js" spellcheck="false" autocapitalize="off">
+              </label>
+            </div>
+
+            <label class="af-field">
+              <span class="af-label">访问令牌 <small>Fine-grained personal access token</small></span>
+              <input class="af-input af-mono" id="loginToken" name="token" type="password" placeholder="github_pat_… 或 ghp_…" spellcheck="false" autocapitalize="off" autocomplete="off">
+              <span class="af-hint">需要该仓库的 <strong>Contents: Read and write</strong> 权限。令牌不会显示在网页源码或仓库中。</span>
+            </label>
+
+            <label class="af-check login-remember">
+              <input id="loginRemember" type="checkbox" checked>
+              <span>在这台电脑上记住令牌（保存在本浏览器 localStorage；公用电脑请取消勾选）</span>
+            </label>
+
+            <p class="login-error" id="loginError" role="alert" hidden></p>
+
+            <div class="login-submit-row">
+              <button class="btn btn-primary btn-lg" id="btnConnect" type="submit"><span class="btn-sigil" aria-hidden="true">$</span><span id="btnConnectText">连接并加载内容</span></button>
+              <button class="btn btn-outline btn-lg" id="btnOffline" type="button">离线编辑（不上传）</button>
+            </div>
+            <p class="login-offline-hint">离线模式可以体验全部编辑功能并导出 JSON 备份，但不会提交到 GitHub；之后连接仓库即可发布。</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="token-guide" aria-labelledby="guideTitle">
+        <div class="token-guide-head">
+          <p class="section-label"><span class="label-num">01</span><span class="label-line" aria-hidden="true"></span>HOW TO GET A TOKEN</p>
+          <h2 id="guideTitle">第一次使用？花 2 分钟创建一个专属令牌</h2>
+          <p>只需要读取和写入内容文件，建议使用最小权限的 Fine-grained token，不要使用账号密码。</p>
+        </div>
+        <ol class="token-steps">
+          <li><span class="step-num">01</span><div><strong>打开 GitHub 令牌创建页</strong><p>登录 GitHub 后访问 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</a>。</p></div></li>
+          <li><span class="step-num">02</span><div><strong>设置名称与有效期</strong><p>Token name 可填 <code>resume-editor</code>；Expiration 按你的偏好选择（到期后需要重新生成）。</p></div></li>
+          <li><span class="step-num">03</span><div><strong>选择仓库与权限</strong><p>Repository access 选 <code>Only select repositories</code>，勾选 <code>thebestone10.github.io</code>。在 <code>Repository permissions</code> 中找到 <code>Contents</code>，设为 <strong>Read and write</strong>；其他权限保持 No access 即可。若页面提示需要 Metadata 只读，保持默认。</p></div></li>
+          <li><span class="step-num">04</span><div><strong>生成并粘贴令牌</strong><p>点击 Generate token，复制以 <code>github_pat_</code> 开头的令牌，回到上方粘贴并点击「连接并加载内容」。令牌只显示一次，请妥善保存。</p></div></li>
+        </ol>
+        <p class="token-guide-foot">// 说明：网页后台是纯静态页面，没有自建服务器，所以数据直接写入你的 GitHub 仓库。网站访问者只能看到公开的简历内容，没有令牌无法修改任何数据。</p>
+      </div>
+    </section>
+
+    <!-- ============ EDITOR ============ -->
+    <section class="editor-view" id="editorView" hidden>
+      <div class="admin-layout">
+        <aside class="admin-side">
+          <p class="side-label">CONTENT SECTIONS</p>
+          <nav class="admin-nav" id="sectionNav" aria-label="内容板块">
+            <button type="button" class="admin-nav-btn is-active" data-section="basic"><span class="nav-index">01</span><span>基本信息与首屏</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="terminal"><span class="nav-index">02</span><span>首页终端文案</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="about"><span class="nav-index">03</span><span>关于我</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="skills"><span class="nav-index">04</span><span>技能与工具</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="projects"><span class="nav-index">05</span><span>项目作品与案例</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="experience"><span class="nav-index">06</span><span>工作与教育经历</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+            <button type="button" class="admin-nav-btn" data-section="contact"><span class="nav-index">07</span><span>联系方式与渠道</span><span class="nav-arrow" aria-hidden="true">›</span></button>
+          </nav>
+          <div class="admin-loading" id="editorLoading"><span></span>正在加载内容…</div>
+          <div class="side-note">
+            <p class="side-note-title"><span aria-hidden="true">// </span>发布流程</p>
+            <ol>
+              <li>在左侧选择板块</li>
+              <li>修改、添加、删除或调整顺序</li>
+              <li>点击右上角「保存并发布」</li>
+              <li>GitHub 自动构建，约 1–3 分钟后生效</li>
+            </ol>
+            <p class="side-note-links"><a href="index.html" target="_blank" rel="noopener">打开网站预览 ↗</a></p>
+          </div>
+          <div class="side-repo" id="sideRepo"></div>
+        </aside>
+        <div class="admin-content">
+          <div class="admin-banner" id="saveBanner" hidden></div>
+          <div class="admin-form" id="formRoot" aria-live="off"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="toast admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>
