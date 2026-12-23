@@ -194,7 +194,9 @@
   }
   function parseContentFile(text) {
     var marker = 'window.SITE_CONTENT';
-    var pos = text.indexOf(marker);
+    // Use the last occurrence: the explanatory header comment also mentions
+    // the marker, while the real assignment comes after it.
+    var pos = text.lastIndexOf(marker);
     if (pos < 0) throw new Error('内容文件格式不符合预期：找不到 window.SITE_CONTENT。');
     var eq = text.indexOf('=', pos);
     if (eq < 0) throw new Error('内容文件格式不符合预期：缺少赋值符号。');
